@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Atividades Complementares — NP005</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="brand-tag">NP005</span>
+        <div>
+          <h1 class="brand-title">Atividades Complementares</h1>
+          <p class="brand-sub">Rateio Mensalistas</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="btn-export-pdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Exportar PDF
+        </button>
+        <button class="btn btn-ghost" id="btn-export-doc">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Exportar DOC
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== TAB NAV ========== -->
+  <nav class="tab-nav">
+    <div class="tab-nav-inner">
+      <div class="tab-months" id="tab-months">
+        <!-- month tabs injected by JS -->
+      </div>
+      <button class="tab-item tab-supervisor" id="tab-mensalistas-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Mensalistas
+        <span class="lock-icon">🔒</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="app-main">
+
+    <!-- Activities View -->
+    <section id="view-activities" class="view active">
+      <div class="view-header">
+        <div>
+          <h2 class="view-title" id="view-month-title">Julho 2026</h2>
+          <p class="view-period" id="view-period-label"></p>
+        </div>
+        <button class="btn btn-primary" id="btn-add-activity">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nova Atividade
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table" id="activities-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tipo de Atividade</th>
+              <th>Matrícula</th>
+              <th>Colaborador</th>
+              <th>Data</th>
+              <th>Hora Início</th>
+              <th>Hora Término</th>
+              <th>Total Horas</th>
+              <th class="col-actions">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="activities-body">
+            <tr class="empty-row">
+              <td colspan="9">
+                <div class="empty-state">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <p>Nenhuma atividade registrada neste mês.</p>
+                  <button class="btn btn-primary btn-sm" id="btn-add-first">Adicionar primeira atividade</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot id="activities-foot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Mensalistas View -->
+    <section id="view-mensalistas" class="view">
+      <div class="view-header">
+        <div>
+          <h2 class="view-title">Mensalistas / Funcionários</h2>
+          <p class="view-period">Gerencie os colaboradores cadastrados</p>
+        </div>
+        <button class="btn btn-primary" id="btn-add-mensalista">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Novo Colaborador
+        </button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table" id="mensalistas-table">
+          <thead>
+            <tr>
+              <th>Matrícula</th>
+              <th>Nome Completo</th>
+              <th>Cargo / Função</th>
+              <th>Status</th>
+              <th class="col-actions">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="mensalistas-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== MODAL: ADD/EDIT ACTIVITY ========== -->
+  <div class="modal-overlay" id="modal-activity" role="dialog" aria-modal="true" aria-labelledby="modal-activity-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-activity-title">Nova Atividade</h3>
+        <button class="modal-close" data-close="modal-activity" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-activity" novalidate>
+          <input type="hidden" id="act-id" />
+
+          <div class="form-group">
+            <label for="act-tipo">Tipo de Atividade <span class="req">*</span></label>
+            <input type="text" id="act-tipo" list="tipos-list" placeholder="Ex: Deslocamento, Reunião Metas GD..." autocomplete="off" />
+            <datalist id="tipos-list">
+              <option value="Deslocamento"/>
+              <option value="Atestado médico"/>
+              <option value="Reunião Metas GD"/>
+              <option value="Conselho de Classe"/>
+              <option value="Substituição"/>
+              <option value="Compensação de horas"/>
+              <option value="Limpeza e organização de laboratório"/>
+              <option value="Atestado Médico"/>
+              <option value="Reuniões diversas"/>
+              <option value="Momento Pedagógico"/>
+              <option value="Feedback"/>
+              <option value="Participação Feiras, Palestras"/>
+              <option value="Exame"/>
+              <option value="Dev InHouse"/>
+              <option value="Reunião Rota"/>
+              <option value="Horas Compensadas"/>
+            </datalist>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="act-colaborador">Colaborador <span class="req">*</span></label>
+              <div class="select-collab-wrapper">
+                <div class="collab-display" id="collab-display">
+                  <span id="collab-display-text">Selecionar colaborador…</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <input type="hidden" id="act-colaborador-id" />
+                <input type="hidden" id="act-matricula" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="act-matricula-display">Matrícula</label>
+              <input type="text" id="act-matricula-display" readonly placeholder="Auto" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="act-data">Data <span class="req">*</span></label>
+            <input type="date" id="act-data" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="act-inicio">Hora Início <span class="req">*</span></label>
+              <input type="time" id="act-inicio" />
+            </div>
+            <div class="form-group">
+              <label for="act-fim">Hora Término <span class="req">*</span></label>
+              <input type="time" id="act-fim" />
+            </div>
+            <div class="form-group">
+              <label>Total de Horas</label>
+              <div class="total-hours-display" id="total-hours-display">—</div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" data-close="modal-activity">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar Atividade</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: SELECT COLABORADOR ========== -->
+  <div class="modal-overlay" id="modal-collab" role="dialog" aria-modal="true" aria-labelledby="modal-collab-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="modal-collab-title">Selecionar Colaborador</h3>
+        <button class="modal-close" data-close="modal-collab" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="collab-search" placeholder="Buscar por nome ou matrícula…" class="collab-search-input" />
+        <ul class="collab-list" id="collab-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: ADD/EDIT MENSALISTA ========== -->
+  <div class="modal-overlay" id="modal-mensalista" role="dialog" aria-modal="true" aria-labelledby="modal-mensalista-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="modal-mensalista-title">Novo Colaborador</h3>
+        <button class="modal-close" data-close="modal-mensalista" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-mensalista" novalidate>
+          <input type="hidden" id="mens-id" />
+          <div class="form-group">
+            <label for="mens-matricula">Matrícula <span class="req">*</span></label>
+            <input type="text" id="mens-matricula" placeholder="Ex: 81969" />
+          </div>
+          <div class="form-group">
+            <label for="mens-nome">Nome Completo <span class="req">*</span></label>
+            <input type="text" id="mens-nome" placeholder="Ex: Jean Miguel Borech" />
+          </div>
+          <div class="form-group">
+            <label for="mens-cargo">Cargo / Função</label>
+            <input type="text" id="mens-cargo" placeholder="Ex: Professor, Técnico…" />
+          </div>
+          <div class="form-group">
+            <label for="mens-status">Status</label>
+            <select id="mens-status">
+              <option value="ativo">Ativo</option>
+              <option value="inativo">Inativo</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" data-close="modal-mensalista">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: SUPERVISOR LOGIN ========== -->
+  <div class="modal-overlay" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="modal-login-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="modal-login-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Acesso Supervisor
+        </h3>
+        <button class="modal-close" data-close="modal-login" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="login-info">Esta área é restrita ao supervisor. Insira a senha de acesso.</p>
+        <form id="form-login" novalidate>
+          <div class="form-group">
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha" placeholder="••••••••" />
+          </div>
+          <div class="login-error hidden" id="login-error">Senha incorreta. Tente novamente.</div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" data-close="modal-login">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Entrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MONTH MANAGER MODAL ========== -->
+  <div class="modal-overlay" id="modal-month" role="dialog" aria-modal="true" aria-labelledby="modal-month-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="modal-month-title">Adicionar Mês</h3>
+        <button class="modal-close" data-close="modal-month" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-month" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="month-select">Mês</label>
+              <select id="month-select">
+                <option value="1">Janeiro</option><option value="2">Fevereiro</option>
+                <option value="3">Março</option><option value="4">Abril</option>
+                <option value="5">Maio</option><option value="6">Junho</option>
+                <option value="7" selected>Julho</option><option value="8">Agosto</option>
+                <option value="9">Setembro</option><option value="10">Outubro</option>
+                <option value="11">Novembro</option><option value="12">Dezembro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="year-select">Ano</label>
+              <input type="number" id="year-select" value="2026" min="2020" max="2099" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" data-close="modal-month">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Adicionar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ========== PRINT FRAME ========== -->
+  <div id="print-area" class="print-only"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
