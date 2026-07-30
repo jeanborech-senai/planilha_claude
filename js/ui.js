@@ -89,62 +89,70 @@ const UI = (() => {
   };
 
   /* ===== PDF EXPORT ===== */
-  const exportPDF = (title, period, rows) => {
-    const win = window.open('', '_blank');
-    if (!win) { toast('Permita pop-ups para exportar PDF', 'warning'); return; }
+ const exportPDF = (title, period, rows) => {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF('landscape', 'pt', 'a4');
 
-    const tableRows = rows.map((r, i) => `
-      <tr>
-        <td>${i + 1}</td>
-        <td>${r.tipo || ''}</td>
-        <td>${r.matricula || ''}</td>
-        <td>${r.colaborador || ''}</td>
-        <td>${DB.formatDate(r.data)}</td>
-        <td>${r.hora_inicio || ''}</td>
-        <td>${r.hora_fim || ''}</td>
-        <td><strong>${r.total_horas || ''}</strong></td>
-      </tr>
-    `).join('');
+  // Título
+  doc.setFontSize(18);
+  doc.text(`Atividades - ${title}`, 40, 50);
+  doc.setFontSize(12);
+  doc.text(`Período: ${period}`, 40, 75);
 
-    win.document.write(`<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <title>${title}</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; font-size: 11px; padding: 20px; color: #1A202C; }
-    .doc-header { margin-bottom: 16px; }
-    .doc-header h1 { font-size: 14px; font-weight: 700; }
-    .doc-header p { font-size: 10px; color: #555; margin-top: 3px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    th { background: #1A202C; color: #fff; padding: 7px 10px; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
-    td { padding: 6px 10px; border-bottom: 1px solid #E2E6EB; }
-    tr:nth-child(even) td { background: #F7F8FA; }
-    strong { color: #0E9F6E; }
-    .footer { margin-top: 16px; font-size: 9px; color: #888; }
-  </style>
-</head>
-<body>
-  <div class="doc-header">
-    <h1>LISTA ATIVIDADES COMPLEMENTARES NP005 — ${title}</h1>
-    <p>RATEIO MENSALISTAS · ${period}</p>
-  </div>
-  <table>
-    <thead>
-      <tr>
-        <th>#</th><th>Tipo de Atividade</th><th>Matrícula</th><th>Colaborador</th>
-        <th>Data</th><th>Hora Início</th><th>Hora Término</th><th>Total Horas</th>
-      </tr>
-    </thead>
-    <tbody>${tableRows}</tbody>
-  </table>
-  <div class="footer">Gerado em ${new Date().toLocaleString('pt-BR')} · NP005 Sistema de Atividades Complementares</div>
-  <script>window.onload = () => { window.print(); }<\/script>
-</body>
-</html>`);
-    win.document.close();
-  };
+  // Dados da tabela
+  const headers = ['#', 'Tipo', 'Matrícula', 'Colaborador', 'Data', 'Início', 'Fim', 'Total'];
+  const data = rows.map((r, i) => [
+    i + 1,
+    r.tipo || '',
+    r.matricula || '',
+    r.colaborador || '',
+    DB.formatDate(r.data) || '',
+    r.hora_inicio || '',
+    r.hora_fim || '',
+    r.total_horas || ''
+  ]);
+
+  // Cria a tabela
+  doc.autoTable({
+    head: [headers],
+    body: data,
+    startY: 95,
+    theme: 'grid',
+    styles: { fontSize: 10, cellPadding: 4 },
+    headStyles: { fillColor: [26, 32, 44], textColor: 255, fontSize: 11, fontStyle: 'bold' },
+    columnStyles: {
+      0: { cellWidth: 30, halign: 'center' },
+      1: { cellWidth: 70 },
+      2: { cellWidth: 70 },
+      3: { cellWidth: 110 },
+      4: { cellWidth: 70 },
+      5: { cellWidth: 50, halign: 'center' },
+      6: { cellWidth: 50, halign: 'center' },
+      7: { cellWidth: 55, halign: 'center' }
+    }
+  });
+
+  // Total geral (opcional)
+  const totalMinutes = rows.reduce((acc, r) => {
+    if (r.total_horas) {
+      const [h, m] = r.total_horas.split(':').map(Number);
+      return acc + h * 60 + (m || 0);
+    }
+    return acc;
+  }, 0);
+  const hh = String(Math.floor(totalMinutes / 60)).padStart(2, '0');
+  const mm = String(totalMinutes % 60).padStart(2, '0');
+  const finalY = doc.lastAutoTable.finalY + 12;
+  doc.setFontSize(11);
+  doc.text(`Total geral do mês: ${hh}:${mm}`, 40, finalY);
+
+  // Rodapé
+  doc.setFontSize(9);
+  doc.text(`Gerado em ${new Date().toLocaleString('pt-BR')} · NP005`, 40, finalY + 20);
+
+  // Download automático
+  doc.save(`Atividades_${title.replace(/\s/g, '_')}.pdf`);
+};
 
   /* ===== DOC EXPORT ===== */
   const exportDOC = (title, period, rows) => {
